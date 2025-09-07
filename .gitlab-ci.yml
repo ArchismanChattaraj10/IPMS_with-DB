@@ -1,0 +1,17 @@
+stages:
+  - Deploy to uat
+ 
+  
+  
+Image_build UAT:
+  stage: Deploy to uat
+  tags:
+    - Shell-36
+
+  script:
+    
+    - whoami
+    #  docker login gitlab.bajajallianzlife.com:5050
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t gitlab.bajajallianzlife.com:5050/balic/ipms/ipms_react .
+    - docker push gitlab.bajajallianzlife.com:5050/balic/ipms/ipms_react
